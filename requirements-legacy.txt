@@ -1,0 +1,4 @@
+# Extra dependencies ONLY needed if you reactivate app/modules/quiz/legacy/
+# (see app/modules/quiz/legacy/README.md). Not installed by default.
+sqlalchemy==2.0.36
+boto3==1.35.90

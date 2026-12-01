@@ -1,0 +1,1076 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Combined AI Features API",
+    "description": "Single deployable FastAPI service exposing multiple AI-powered feature APIs (quiz question generation, poster/banner generation, email template generation) under one host, each namespaced under its own /api/v1/<module> prefix. Stateless: every module returns its result directly in the response; this service does not persist any data - the calling application is responsible for storage.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/quiz/question-types": {
+      "get": {
+        "tags": [
+          "quiz"
+        ],
+        "summary": "Question Types",
+        "operationId": "question_types_api_v1_quiz_question_types_get",
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuestionTypesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quiz/generate": {
+      "post": {
+        "tags": [
+          "quiz"
+        ],
+        "summary": "Generate Quiz",
+        "operationId": "generate_quiz_api_v1_quiz_generate_post",
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_generate_quiz_api_v1_quiz_generate_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateQuizResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/poster/models": {
+      "get": {
+        "tags": [
+          "poster"
+        ],
+        "summary": "List Models",
+        "operationId": "list_models_api_v1_poster_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/poster/generate": {
+      "post": {
+        "tags": [
+          "poster"
+        ],
+        "summary": "Generate",
+        "operationId": "generate_api_v1_poster_generate_post",
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_generate_api_v1_poster_generate_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateSuccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (bad type/profile/instructions).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid X-API-Key header (only if POSTER_API_KEYS is configured)."
+          },
+          "413": {
+            "description": "An uploaded file exceeds the size limit."
+          },
+          "422": {
+            "description": "Model declined to generate an image for this request (e.g. safety filters).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Generation failed (model error, missing API key, etc.).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/email-template/config": {
+      "get": {
+        "tags": [
+          "email-template"
+        ],
+        "summary": "Get Config",
+        "description": "Reference data for building a UI: scenarios, tones, languages, design styles/complexity.",
+        "operationId": "get_config_api_v1_email_template_config_get",
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/email-template/generate": {
+      "post": {
+        "tags": [
+          "email-template"
+        ],
+        "summary": "Generate Template",
+        "operationId": "generate_template_api_v1_email_template_generate_post",
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateTemplateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateTemplateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssetIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "maxLength": 127,
+            "minLength": 1,
+            "title": "Type",
+            "description": "MIME type, e.g. image/png"
+          },
+          "data": {
+            "type": "string",
+            "title": "Data",
+            "description": "Base64 data URL, e.g. data:image/png;base64,...."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "data"
+        ],
+        "title": "AssetIn"
+      },
+      "Body_generate_api_v1_poster_generate_post": {
+        "properties": {
+          "instructions": {
+            "type": "string",
+            "title": "Instructions",
+            "description": "User instructions for the poster/banner"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "banner | poster"
+          },
+          "output_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Language",
+            "description": "Language code like en, ar, ur"
+          },
+          "font_selection": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Font Selection",
+            "description": "Preferred font name (best-effort)"
+          },
+          "profile": {
+            "type": "string",
+            "title": "Profile",
+            "description": "nano_banana | nano_banana_pro",
+            "default": "nano_banana"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo",
+            "description": "Optional logo image (PNG/JPG/WebP). SVG not supported."
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample",
+            "description": "Optional sample/reference image (PNG/JPG/WebP)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "instructions",
+          "type"
+        ],
+        "title": "Body_generate_api_v1_poster_generate_post"
+      },
+      "Body_generate_quiz_api_v1_quiz_generate_post": {
+        "properties": {
+          "documents": {
+            "items": {
+              "type": "string",
+              "contentMediaType": "application/octet-stream"
+            },
+            "type": "array",
+            "title": "Documents",
+            "description": "One or more policy documents (PDF/DOCX/PPTX/TXT/MD)"
+          },
+          "num_questions": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Num Questions",
+            "description": "Total number of questions to generate, pooled across all documents",
+            "default": 10
+          },
+          "difficulty": {
+            "type": "string",
+            "title": "Difficulty",
+            "description": "easy | medium | hard | mixed",
+            "default": "mixed"
+          },
+          "question_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Question Types",
+            "description": "Question types to generate. Only 'multiple_choice' is available today.",
+            "default": [
+              "multiple_choice"
+            ]
+          },
+          "focus_instruction": {
+            "type": "string",
+            "title": "Focus Instruction",
+            "description": "Optional free-text guidance for the quiz author (not shown to learners)",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "documents"
+        ],
+        "title": "Body_generate_quiz_api_v1_quiz_generate_post"
+      },
+      "ConfigResponse": {
+        "properties": {
+          "scenarios": {
+            "items": {},
+            "type": "array",
+            "title": "Scenarios"
+          },
+          "tones": {
+            "items": {},
+            "type": "array",
+            "title": "Tones"
+          },
+          "languages": {
+            "items": {},
+            "type": "array",
+            "title": "Languages"
+          },
+          "design_styles": {
+            "items": {},
+            "type": "array",
+            "title": "Design Styles"
+          },
+          "design_complexity": {
+            "items": {},
+            "type": "array",
+            "title": "Design Complexity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenarios",
+          "tones",
+          "languages",
+          "design_styles",
+          "design_complexity"
+        ],
+        "title": "ConfigResponse"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": false
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "default": ""
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "error": {
+            "type": "string",
+            "title": "Error"
+          },
+          "hint": {
+            "type": "string",
+            "title": "Hint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message",
+          "error",
+          "hint"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse"
+      },
+      "GenerateMeta": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "profile": {
+            "type": "string",
+            "title": "Profile"
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "thumb_width": {
+            "type": "integer",
+            "title": "Thumb Width"
+          },
+          "thumb_height": {
+            "type": "integer",
+            "title": "Thumb Height"
+          },
+          "thumb_size_bytes": {
+            "type": "integer",
+            "title": "Thumb Size Bytes"
+          },
+          "elapsed_ms": {
+            "type": "integer",
+            "title": "Elapsed Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "profile",
+          "model_used",
+          "width",
+          "height",
+          "size_bytes",
+          "thumb_width",
+          "thumb_height",
+          "thumb_size_bytes",
+          "elapsed_ms"
+        ],
+        "title": "GenerateMeta"
+      },
+      "GenerateQuizResponse": {
+        "properties": {
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/GeneratedQuestion"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "documents_used": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Documents Used"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questions",
+          "documents_used"
+        ],
+        "title": "GenerateQuizResponse"
+      },
+      "GenerateSuccessResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "image_base64": {
+            "type": "string",
+            "title": "Image Base64"
+          },
+          "thumbnail_base64": {
+            "type": "string",
+            "title": "Thumbnail Base64"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/GenerateMeta"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "integration_notes": {
+            "$ref": "#/components/schemas/IntegrationNotes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "request_id",
+          "message",
+          "image_base64",
+          "thumbnail_base64",
+          "meta",
+          "warnings",
+          "integration_notes"
+        ],
+        "title": "GenerateSuccessResponse"
+      },
+      "GenerateTemplateRequest": {
+        "properties": {
+          "customer_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Customer Name"
+          },
+          "scenario": {
+            "type": "string",
+            "title": "Scenario",
+            "default": "password-reset"
+          },
+          "custom_scenario_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Scenario Text"
+          },
+          "tone": {
+            "type": "string",
+            "title": "Tone",
+            "default": "Professional"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "english"
+          },
+          "additional_details": {
+            "type": "string",
+            "title": "Additional Details",
+            "default": ""
+          },
+          "design_style": {
+            "type": "string",
+            "title": "Design Style",
+            "default": "professional"
+          },
+          "design_complexity": {
+            "type": "string",
+            "title": "Design Complexity",
+            "default": "standard"
+          },
+          "logo_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Base64"
+          },
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/AssetIn"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Assets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_name"
+        ],
+        "title": "GenerateTemplateRequest"
+      },
+      "GenerateTemplateResponse": {
+        "properties": {
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "body_html": {
+            "type": "string",
+            "title": "Body Html"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "subject",
+          "body_html"
+        ],
+        "title": "GenerateTemplateResponse"
+      },
+      "GeneratedQuestion": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/OptionOut"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "correct_option_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Correct Option Ids"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "difficulty": {
+            "type": "string",
+            "title": "Difficulty"
+          },
+          "source_document": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Document"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "prompt",
+          "options",
+          "correct_option_ids",
+          "explanation",
+          "category",
+          "difficulty"
+        ],
+        "title": "GeneratedQuestion"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IntegrationNotes": {
+        "properties": {
+          "render_image": {
+            "type": "string",
+            "title": "Render Image"
+          },
+          "render_thumbnail": {
+            "type": "string",
+            "title": "Render Thumbnail"
+          },
+          "recommended_profile": {
+            "type": "string",
+            "title": "Recommended Profile"
+          }
+        },
+        "type": "object",
+        "required": [
+          "render_image",
+          "render_thumbnail",
+          "recommended_profile"
+        ],
+        "title": "IntegrationNotes"
+      },
+      "ModelProfileInfo": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "display_name"
+        ],
+        "title": "ModelProfileInfo"
+      },
+      "ModelsResponse": {
+        "properties": {
+          "allowed_profiles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allowed Profiles"
+          },
+          "profiles": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelProfileInfo"
+            },
+            "type": "object",
+            "title": "Profiles"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "allowed_profiles",
+          "profiles",
+          "note"
+        ],
+        "title": "ModelsResponse"
+      },
+      "OptionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "OptionOut"
+      },
+      "QuestionTypeInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "available"
+        ],
+        "title": "QuestionTypeInfo"
+      },
+      "QuestionTypesResponse": {
+        "properties": {
+          "question_types": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionTypeInfo"
+            },
+            "type": "array",
+            "title": "Question Types"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question_types"
+        ],
+        "title": "QuestionTypesResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

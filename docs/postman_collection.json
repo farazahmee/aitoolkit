@@ -1,0 +1,1745 @@
+{
+  "item": [
+    {
+      "name": "quiz",
+      "description": "",
+      "item": [
+        {
+          "id": "e6fd6197-4fde-47b7-832a-d861fe0a1c28",
+          "name": "Question Types",
+          "request": {
+            "name": "Question Types",
+            "description": {},
+            "url": {
+              "path": [
+                "api",
+                "v1",
+                "quiz",
+                "question-types"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": {
+                  "content": "",
+                  "type": "text/plain"
+                },
+                "key": "X-API-Key",
+                "value": "{{quiz_api_key}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "3cad635d-0bea-46e6-b2a3-943e61fae4e6",
+              "name": "Successful Response",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "quiz",
+                    "question-types"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"question_types\": [\n    {\n      \"id\": \"<string>\",\n      \"label\": \"<string>\",\n      \"available\": \"<boolean>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"label\": \"<string>\",\n      \"available\": \"<boolean>\"\n    }\n  ]\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "5e7eb0b7-a818-421b-b7a9-fe593337867d",
+              "name": "Validation Error",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "quiz",
+                    "question-types"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "fc6c20af-4f60-4bc7-acfc-630940aa1a2a",
+          "name": "Generate Quiz",
+          "request": {
+            "name": "Generate Quiz",
+            "description": {},
+            "url": {
+              "path": [
+                "api",
+                "v1",
+                "quiz",
+                "generate"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": {
+                  "content": "",
+                  "type": "text/plain"
+                },
+                "key": "X-API-Key",
+                "value": "{{quiz_api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "multipart/form-data"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "description": {
+                    "content": "(Required) One or more policy documents (PDF/DOCX/PPTX/TXT/MD)",
+                    "type": "text/plain"
+                  },
+                  "key": "documents",
+                  "value": "<string>,<string>",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "Total number of questions to generate, pooled across all documents",
+                    "type": "text/plain"
+                  },
+                  "key": "num_questions",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "easy | medium | hard | mixed",
+                    "type": "text/plain"
+                  },
+                  "key": "difficulty",
+                  "value": "mixed",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "Question types to generate. Only 'multiple_choice' is available today.",
+                    "type": "text/plain"
+                  },
+                  "key": "question_types",
+                  "value": "multiple_choice",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "Optional free-text guidance for the quiz author (not shown to learners)",
+                    "type": "text/plain"
+                  },
+                  "key": "focus_instruction",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "35bf9691-a6a6-4a9b-b854-f887ad10d6d5",
+              "name": "Successful Response",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "quiz",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "(Required) One or more policy documents (PDF/DOCX/PPTX/TXT/MD)",
+                        "type": "text/plain"
+                      },
+                      "key": "documents",
+                      "value": "<string>,<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "Total number of questions to generate, pooled across all documents",
+                        "type": "text/plain"
+                      },
+                      "key": "num_questions",
+                      "value": "10",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "easy | medium | hard | mixed",
+                        "type": "text/plain"
+                      },
+                      "key": "difficulty",
+                      "value": "mixed",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "Question types to generate. Only 'multiple_choice' is available today.",
+                        "type": "text/plain"
+                      },
+                      "key": "question_types",
+                      "value": "multiple_choice",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "Optional free-text guidance for the quiz author (not shown to learners)",
+                        "type": "text/plain"
+                      },
+                      "key": "focus_instruction",
+                      "value": "",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"questions\": [\n    {\n      \"id\": \"<string>\",\n      \"type\": \"<string>\",\n      \"prompt\": \"<string>\",\n      \"options\": [\n        {\n          \"id\": \"<string>\",\n          \"label\": \"<string>\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"label\": \"<string>\"\n        }\n      ],\n      \"correct_option_ids\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"explanation\": \"<string>\",\n      \"category\": \"<string>\",\n      \"difficulty\": \"<string>\",\n      \"source_document\": \"<string>\"\n    },\n    {\n      \"id\": \"<string>\",\n      \"type\": \"<string>\",\n      \"prompt\": \"<string>\",\n      \"options\": [\n        {\n          \"id\": \"<string>\",\n          \"label\": \"<string>\"\n        },\n        {\n          \"id\": \"<string>\",\n          \"label\": \"<string>\"\n        }\n      ],\n      \"correct_option_ids\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"explanation\": \"<string>\",\n      \"category\": \"<string>\",\n      \"difficulty\": \"<string>\",\n      \"source_document\": \"<string>\"\n    }\n  ],\n  \"documents_used\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"warnings\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "7ae6d2ea-0482-41cc-a9bb-6cbc83a4ce3b",
+              "name": "Validation Error",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "quiz",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "(Required) One or more policy documents (PDF/DOCX/PPTX/TXT/MD)",
+                        "type": "text/plain"
+                      },
+                      "key": "documents",
+                      "value": "<string>,<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "Total number of questions to generate, pooled across all documents",
+                        "type": "text/plain"
+                      },
+                      "key": "num_questions",
+                      "value": "10",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "easy | medium | hard | mixed",
+                        "type": "text/plain"
+                      },
+                      "key": "difficulty",
+                      "value": "mixed",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "Question types to generate. Only 'multiple_choice' is available today.",
+                        "type": "text/plain"
+                      },
+                      "key": "question_types",
+                      "value": "multiple_choice",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "Optional free-text guidance for the quiz author (not shown to learners)",
+                        "type": "text/plain"
+                      },
+                      "key": "focus_instruction",
+                      "value": "",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "poster",
+      "description": "",
+      "item": [
+        {
+          "id": "0dfec719-8b90-48c6-ba6c-06877a7e61aa",
+          "name": "List Models",
+          "request": {
+            "name": "List Models",
+            "description": {},
+            "url": {
+              "path": [
+                "api",
+                "v1",
+                "poster",
+                "models"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "d6d76140-d466-45ee-835e-c1fbbf66b9c4",
+              "name": "Successful Response",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "poster",
+                    "models"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"allowed_profiles\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"profiles\": {\n    \"key_0\": {\n      \"model\": \"<string>\",\n      \"display_name\": \"<string>\"\n    }\n  },\n  \"note\": \"<string>\"\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "3ff6ca58-f69a-4d25-8bc8-ff6fc75ee4db",
+          "name": "Generate",
+          "request": {
+            "name": "Generate",
+            "description": {},
+            "url": {
+              "path": [
+                "api",
+                "v1",
+                "poster",
+                "generate"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": {
+                  "content": "",
+                  "type": "text/plain"
+                },
+                "key": "X-API-Key",
+                "value": "{{poster_api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "multipart/form-data"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "description": {
+                    "content": "(Required) User instructions for the poster/banner",
+                    "type": "text/plain"
+                  },
+                  "key": "instructions",
+                  "value": "<string>",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "(Required) banner | poster",
+                    "type": "text/plain"
+                  },
+                  "key": "type",
+                  "value": "<string>",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "output_language",
+                  "value": "<string>",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "font_selection",
+                  "value": "<string>",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "nano_banana | nano_banana_pro",
+                    "type": "text/plain"
+                  },
+                  "key": "profile",
+                  "value": "nano_banana",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "logo",
+                  "value": "<string>",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "sample",
+                  "value": "<string>",
+                  "type": "text"
+                }
+              ]
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "f1469e02-c019-4476-93f2-edeccdb6e66b",
+              "name": "Successful Response",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "poster",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "(Required) User instructions for the poster/banner",
+                        "type": "text/plain"
+                      },
+                      "key": "instructions",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "(Required) banner | poster",
+                        "type": "text/plain"
+                      },
+                      "key": "type",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "output_language",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "font_selection",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "nano_banana | nano_banana_pro",
+                        "type": "text/plain"
+                      },
+                      "key": "profile",
+                      "value": "nano_banana",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "logo",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "sample",
+                      "value": "<string>",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"<boolean>\",\n  \"request_id\": \"<string>\",\n  \"message\": \"<string>\",\n  \"image_base64\": \"<string>\",\n  \"thumbnail_base64\": \"<string>\",\n  \"meta\": {\n    \"type\": \"<string>\",\n    \"profile\": \"<string>\",\n    \"model_used\": \"<string>\",\n    \"width\": \"<integer>\",\n    \"height\": \"<integer>\",\n    \"size_bytes\": \"<integer>\",\n    \"thumb_width\": \"<integer>\",\n    \"thumb_height\": \"<integer>\",\n    \"thumb_size_bytes\": \"<integer>\",\n    \"elapsed_ms\": \"<integer>\"\n  },\n  \"warnings\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"integration_notes\": {\n    \"render_image\": \"<string>\",\n    \"render_thumbnail\": \"<string>\",\n    \"recommended_profile\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "a57a3eef-91b7-4526-8770-17594e411e2f",
+              "name": "Invalid request (bad type/profile/instructions).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "poster",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "(Required) User instructions for the poster/banner",
+                        "type": "text/plain"
+                      },
+                      "key": "instructions",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "(Required) banner | poster",
+                        "type": "text/plain"
+                      },
+                      "key": "type",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "output_language",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "font_selection",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "nano_banana | nano_banana_pro",
+                        "type": "text/plain"
+                      },
+                      "key": "profile",
+                      "value": "nano_banana",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "logo",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "sample",
+                      "value": "<string>",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": {\n    \"message\": \"<string>\",\n    \"error\": \"<string>\",\n    \"hint\": \"<string>\",\n    \"success\": false,\n    \"request_id\": \"\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "d1c253f4-2c68-4853-94bf-2df598d78f46",
+              "name": "Missing or invalid X-API-Key header (only if POSTER_API_KEYS is configured).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "poster",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "(Required) User instructions for the poster/banner",
+                        "type": "text/plain"
+                      },
+                      "key": "instructions",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "(Required) banner | poster",
+                        "type": "text/plain"
+                      },
+                      "key": "type",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "output_language",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "font_selection",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "nano_banana | nano_banana_pro",
+                        "type": "text/plain"
+                      },
+                      "key": "profile",
+                      "value": "nano_banana",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "logo",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "sample",
+                      "value": "<string>",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "3b86ee5e-af70-402b-b179-a2024c66bc90",
+              "name": "An uploaded file exceeds the size limit.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "poster",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "(Required) User instructions for the poster/banner",
+                        "type": "text/plain"
+                      },
+                      "key": "instructions",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "(Required) banner | poster",
+                        "type": "text/plain"
+                      },
+                      "key": "type",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "output_language",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "font_selection",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "nano_banana | nano_banana_pro",
+                        "type": "text/plain"
+                      },
+                      "key": "profile",
+                      "value": "nano_banana",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "logo",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "sample",
+                      "value": "<string>",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "Request Entity Too Large",
+              "code": 413,
+              "header": [],
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "45ae3327-c3db-4a59-81ca-f1f48429f093",
+              "name": "Model declined to generate an image for this request (e.g. safety filters).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "poster",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "(Required) User instructions for the poster/banner",
+                        "type": "text/plain"
+                      },
+                      "key": "instructions",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "(Required) banner | poster",
+                        "type": "text/plain"
+                      },
+                      "key": "type",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "output_language",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "font_selection",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "nano_banana | nano_banana_pro",
+                        "type": "text/plain"
+                      },
+                      "key": "profile",
+                      "value": "nano_banana",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "logo",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "sample",
+                      "value": "<string>",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": {\n    \"message\": \"<string>\",\n    \"error\": \"<string>\",\n    \"hint\": \"<string>\",\n    \"success\": false,\n    \"request_id\": \"\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "4b0692fa-699e-4397-85bc-dece35390ef2",
+              "name": "Generation failed (model error, missing API key, etc.).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "poster",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "(Required) User instructions for the poster/banner",
+                        "type": "text/plain"
+                      },
+                      "key": "instructions",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "(Required) banner | poster",
+                        "type": "text/plain"
+                      },
+                      "key": "type",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "output_language",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "font_selection",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "nano_banana | nano_banana_pro",
+                        "type": "text/plain"
+                      },
+                      "key": "profile",
+                      "value": "nano_banana",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "logo",
+                      "value": "<string>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "sample",
+                      "value": "<string>",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "Internal Server Error",
+              "code": 500,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": {\n    \"message\": \"<string>\",\n    \"error\": \"<string>\",\n    \"hint\": \"<string>\",\n    \"success\": false,\n    \"request_id\": \"\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "email-template",
+      "description": "",
+      "item": [
+        {
+          "id": "1d189388-afaa-493e-988e-b299a520d19f",
+          "name": "Get Config",
+          "request": {
+            "name": "Get Config",
+            "description": {
+              "content": "Reference data for building a UI: scenarios, tones, languages, design styles/complexity.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "v1",
+                "email-template",
+                "config"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": {
+                  "content": "",
+                  "type": "text/plain"
+                },
+                "key": "X-API-Key",
+                "value": "{{email_api_key}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "cbfe3436-3929-4f00-9bd8-44c4f770bda9",
+              "name": "Successful Response",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "email-template",
+                    "config"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"scenarios\": [\n    \"\",\n    \"\"\n  ],\n  \"tones\": [\n    \"\",\n    \"\"\n  ],\n  \"languages\": [\n    \"\",\n    \"\"\n  ],\n  \"design_styles\": [\n    \"\",\n    \"\"\n  ],\n  \"design_complexity\": [\n    \"\",\n    \"\"\n  ]\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "2df61614-1f41-4841-ab66-3067d1ebf9e2",
+              "name": "Validation Error",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "email-template",
+                    "config"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "e2b96484-0a08-43c3-9af1-e27b8076aed5",
+          "name": "Generate Template",
+          "request": {
+            "name": "Generate Template",
+            "description": {},
+            "url": {
+              "path": [
+                "api",
+                "v1",
+                "email-template",
+                "generate"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": {
+                  "content": "",
+                  "type": "text/plain"
+                },
+                "key": "X-API-Key",
+                "value": "{{email_api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_name\": \"<string>\",\n  \"scenario\": \"password-reset\",\n  \"custom_scenario_text\": \"<string>\",\n  \"tone\": \"Professional\",\n  \"language\": \"english\",\n  \"additional_details\": \"\",\n  \"design_style\": \"professional\",\n  \"design_complexity\": \"standard\",\n  \"logo_base64\": \"<string>\",\n  \"assets\": [\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"data\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"data\": \"<string>\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "f8735454-de44-4786-bb25-55f136110dd3",
+              "name": "Successful Response",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "email-template",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customer_name\": \"<string>\",\n  \"scenario\": \"password-reset\",\n  \"custom_scenario_text\": \"<string>\",\n  \"tone\": \"Professional\",\n  \"language\": \"english\",\n  \"additional_details\": \"\",\n  \"design_style\": \"professional\",\n  \"design_complexity\": \"standard\",\n  \"logo_base64\": \"<string>\",\n  \"assets\": [\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"data\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"data\": \"<string>\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"subject\": \"<string>\",\n  \"body_html\": \"<string>\",\n  \"warnings\": [\n    \"<string>\",\n    \"<string>\"\n  ]\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "eca07d12-6adc-4ccc-bd5e-035e54c0a574",
+              "name": "Validation Error",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "api",
+                    "v1",
+                    "email-template",
+                    "generate"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "disabled": false,
+                    "description": {
+                      "content": "",
+                      "type": "text/plain"
+                    },
+                    "key": "X-API-Key",
+                    "value": "<string>"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customer_name\": \"<string>\",\n  \"scenario\": \"password-reset\",\n  \"custom_scenario_text\": \"<string>\",\n  \"tone\": \"Professional\",\n  \"language\": \"english\",\n  \"additional_details\": \"\",\n  \"design_style\": \"professional\",\n  \"design_complexity\": \"standard\",\n  \"logo_base64\": \"<string>\",\n  \"assets\": [\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"data\": \"<string>\"\n    },\n    {\n      \"name\": \"<string>\",\n      \"type\": \"<string>\",\n      \"data\": \"<string>\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    },\n    {\n      \"loc\": [\n        \"<string>\",\n        \"<string>\"\n      ],\n      \"msg\": \"<string>\",\n      \"type\": \"<string>\",\n      \"input\": \"\",\n      \"ctx\": {}\n    }\n  ]\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "health",
+      "description": "",
+      "item": [
+        {
+          "id": "b4d8a0c1-1474-4a2a-9882-cac895d8e751",
+          "name": "Health",
+          "request": {
+            "name": "Health",
+            "description": {},
+            "url": {
+              "path": [
+                "health"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "c523efc5-7414-4b9b-8f43-d6d1707c2798",
+              "name": "Successful Response",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "health"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "info": {
+    "_postman_id": "f64240d8-000f-4cfd-bdb3-777a5637c08f",
+    "name": "Combined AI Features API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Quiz question generation, poster/banner generation, and email template generation, served from one FastAPI deployment. Each module is namespaced under /api/v1/<module> with its own X-API-Key."
+  }
+}
