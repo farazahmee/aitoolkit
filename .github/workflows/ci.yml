@@ -11,7 +11,7 @@ on:
 
 jobs:
   test:
-    name: Python Tests
+    name: Python Test
     runs-on: ubuntu-latest
 
     steps:
