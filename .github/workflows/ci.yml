@@ -11,7 +11,7 @@ on:
 
 jobs:
   test:
-    name: Python Test
+    name: Python Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -28,5 +28,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
+      - name: Set Python import path
+        run: echo "PYTHONPATH=$GITHUB_WORKSPACE" >> $GITHUB_ENV
+
+      - name: Verify application import
+        run: python -c "from app.main import app; print('Application imported successfully')"
+
       - name: Run automated tests
-        run: pytest -v
+        run: python -m pytest test/ -v
