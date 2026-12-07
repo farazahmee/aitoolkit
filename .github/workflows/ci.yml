@@ -36,3 +36,20 @@ jobs:
 
       - name: Run automated tests
         run: python -m pytest test/ -v
+
+  build:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build -t ai-toolkit-api:${{ github.sha }} .
+
+      - name: Verify Docker image
+        run: |
+          docker image inspect ai-toolkit-api:${{ github.sha }}
